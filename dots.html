@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F2E9D9">
+  <title>Dots | Your day, all in one calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dots.css') }}">
+  <script defer src="{{ url_for('static', filename='dots.js') }}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="Dots home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>dots<span class="brand-period">.</span></span>
+    </a>
+    <div class="topbar-center"><span class="connection-dot"></span> All calendars in sync</div>
+    <div class="topbar-actions">
+      <button class="icon-button" id="search-button" aria-label="Search your calendar" title="Search">⌕</button>
+      <button class="upgrade-button" id="upgrade-button"><span aria-hidden="true">✦</span> Explore Plus</button>
+      <button class="profile-button" aria-label="Profile menu">M</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="welcome-row">
+      <div>
+        <p class="eyebrow"><span class="sun-mark" aria-hidden="true">☼</span> YOUR PERSONAL DAY PLANNER</p>
+        <h1>Good morning, Maya<span class="heading-period">.</span></h1>
+        <p class="welcome-copy">A little more room for what matters today.</p>
+      </div>
+      <button class="primary-button" id="add-event-button"><span aria-hidden="true">＋</span> Add to day</button>
+    </section>
+
+    <section class="day-summary" aria-label="Today's overview">
+      <div class="summary-date"><span class="summary-sun" aria-hidden="true">☼</span><div><strong id="today-label">Today</strong><span id="weather-label">A clear head, a clear day</span></div></div>
+      <div class="summary-stat"><strong>3</strong><span>priorities</span></div>
+      <div class="summary-stat"><strong>2h 40m</strong><span>focus time</span></div>
+      <div class="summary-stat"><strong>1</strong><span>open window</span></div>
+      <button class="summary-link" id="brief-button">Hear my morning brief <span aria-hidden="true">↗</span></button>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="calendar-panel" aria-labelledby="calendar-heading">
+        <div class="calendar-toolbar">
+          <div class="calendar-title"><h2 id="calendar-heading">Your day</h2><span class="calendar-date" id="calendar-date"></span></div>
+          <div class="calendar-controls">
+            <div class="view-switch" role="group" aria-label="Calendar view">
+              <button class="view-button active" data-view="day" aria-pressed="true">Day</button>
+              <button class="view-button" data-view="agenda" aria-pressed="false">Agenda</button>
+            </div>
+            <button class="icon-button date-nav" id="previous-day" aria-label="Previous day">‹</button>
+            <button class="icon-button date-nav" id="next-day" aria-label="Next day">›</button>
+            <button class="today-button" id="go-today">Today</button>
+          </div>
+        </div>
+
+        <div class="calendar-legend" aria-label="Calendar categories">
+          <span><i class="legend-dot work"></i>Work</span><span><i class="legend-dot personal"></i>Personal</span><span><i class="legend-dot routine"></i>Routine</span>
+        </div>
+
+        <div class="timeline-wrap" id="timeline-wrap">
+          <div class="all-day-row"><span class="time-label">ALL DAY</span><div class="all-day-content"><span class="all-day-chip">♡  Dad's birthday</span><span class="all-day-chip soft-chip">✳  Weekly intention: move gently</span></div></div>
+          <div class="timeline" id="timeline">
+            <div class="time-rail" aria-hidden="true">
+              <span>7 AM</span><span>8 AM</span><span>9 AM</span><span>10 AM</span><span>11 AM</span><span>12 PM</span><span>1 PM</span><span>2 PM</span><span>3 PM</span><span>4 PM</span><span>5 PM</span><span>6 PM</span>
+            </div>
+            <div class="schedule" id="schedule">
+              <div class="hour-lines" aria-hidden="true"></div>
+              <article class="event event-routine" style="--start: 0.3; --duration: 0.7" tabindex="0" data-title="Slow morning" data-time="7:20 – 8:00 AM" data-detail="Your usual gentle start: water, breakfast, and a few quiet minutes.">
+                <span class="event-time">7:20 – 8:00</span><strong>Slow morning</strong><span class="event-meta">Daily routine · at home</span>
+              </article>
+              <article class="event event-focus" style="--start: 1.15; --duration: 1.65" tabindex="0" data-title="Focus: quarterly report" data-time="8:10 – 9:50 AM" data-detail="Protected focus time. Your notes stay yours; Dots can help prepare a short outline.">
+                <span class="event-time">8:10 – 9:50</span><strong>Focus: quarterly report</strong><span class="event-meta">Work · deep focus</span><span class="priority-flag">TOP PRIORITY</span>
+              </article>
+              <article class="event event-personal" style="--start: 3.2; --duration: 0.8" tabindex="0" data-title="Coffee with Jules" data-time="10:10 – 11:00 AM" data-detail="Coffee with Jules at Little Fern Cafe. You have 15 minutes to get there.">
+                <span class="event-time">10:10 – 11:00</span><strong>Coffee with Jules</strong><span class="event-meta">Personal · Little Fern Cafe</span>
+              </article>
+              <article class="event event-personal" style="--start: 5.15; --duration: 0.8" tabindex="0" data-title="Lunch with Maya" data-time="12:10 – 1:00 PM" data-detail="Lunch with Maya. Your usual focus time is protected earlier this morning.">
+                <span class="event-time">12:10 – 1:00</span><strong>Lunch with Maya</strong><span class="event-meta">Personal · lunch</span>
+              </article>
+              <article class="event event-work" style="--start: 6.35; --duration: 1.05" tabindex="0" data-title="Design check-in" data-time="1:20 – 2:20 PM" data-detail="Team sync · video link available. Your prep notes and AI summary are kept separate.">
+                <span class="event-time">1:20 – 2:20</span><strong>Design check-in</strong><span class="event-meta">Work · video meeting</span><span class="video-icon" aria-label="Video meeting">↗</span>
+              </article>
+              <article class="event event-work" style="--start: 8.15; --duration: 0.85" tabindex="0" data-title="Project review" data-time="3:10 – 4:00 PM" data-detail="Review the project milestones with the team. Meeting notes are ready to open.">
+                <span class="event-time">3:10 – 4:00</span><strong>Project review</strong><span class="event-meta">Work · video meeting</span>
+              </article>
+              <article class="event event-personal event-conflict-left" style="--start: 9; --duration: 0.8" tabindex="0" data-title="Appointment" data-time="4:00 – 4:48 PM" data-detail="Personal appointment. Dots has not changed or shared this event.">
+                <span class="event-time">4:00 – 4:48</span><strong>Appointment</strong><span class="event-meta">Personal · in person</span>
+              </article>
+              <article class="event event-personal event-conflict-right" id="grocery-event" style="--start: 9.5; --duration: 0.9" tabindex="0" data-title="Pick up groceries" data-time="4:30 – 5:25 PM" data-detail="Pickup overlaps with your appointment. Dots will ask before moving it or placing an order.">
+                <span class="event-time">4:30 – 5:25</span><strong>Pick up groceries</strong><span class="event-meta">Personal · neighborhood market</span>
+              </article>
+              <div class="now-line" id="now-line" aria-hidden="true"><span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="calendar-footnote"><span class="privacy-icon" aria-hidden="true">◈</span> Dots checks before moving meetings, booking, or spending.</div>
+      </section>
+
+      <aside class="guide-panel" aria-label="Dots assistant and activity">
+        <div class="guide-heading"><div><p class="eyebrow">YOUR DOTS GUIDE</p><h2>Here with you<span class="heading-period">.</span></h2></div><button class="more-button" id="guide-menu" aria-label="More guide options">···</button></div>
+        <div class="guide-greeting robot-scene">
+          <button class="robot-avatar" id="robot-avatar" aria-label="Open Dots greeting"><span class="robot-antenna"></span><span class="robot-face"><i></i><i></i></span><span class="robot-mouth"></span></button>
+          <div class="robot-popover" id="robot-popover" role="status" aria-live="polite">
+            <div class="robot-popover-head"><span>DOTS SAYS</span><button class="robot-close" id="close-robot" aria-label="Close greeting">×</button></div>
+            <p class="robot-speech" id="greeting-message">Good morning! Here’s your plan for today. Want me to walk you through it?</p>
+            <p class="robot-plan">You have a report to finish this morning, lunch with Maya, and an appointment at 4. I’ve left your usual focus time open.</p>
+            <div class="robot-actions"><button class="robot-walkthrough" id="robot-walkthrough">Show me the day <span aria-hidden="true">→</span></button><button class="robot-dismiss" id="robot-dismiss">Not now</button></div>
+          </div>
+        </div>
+        <button class="brief-card" id="talk-button"><span class="brief-icon" aria-hidden="true">▶</span><span><strong>Hear the morning brief</strong><small>About 30 seconds</small></span><span class="brief-arrow">↗</span></button>
+
+        <div class="activity-heading"><h3>Noticed for you</h3><span class="activity-count" id="activity-count">2</span></div>
+        <div class="activity-feed" id="activity-feed">
+          <article class="activity-item suggestion-item" id="focus-suggestion">
+            <span class="activity-mark mark-leaf" aria-hidden="true">✳</span>
+            <div class="activity-copy"><span class="activity-kind">A GENTLE SUGGESTION</span><p>I noticed your reports have been finishing later than usual this week. Would you like me to move tomorrow’s focus time to the afternoon?</p><span class="ai-label" id="focus-proposal-note">AI suggestion · proposed for 2:00 PM · nothing changed</span>
+              <div class="suggestion-actions"><button class="approve-button" id="approve-suggestion">Yes, move it</button><button class="edit-button" id="edit-focus-suggestion">Edit</button><button class="dismiss-button" id="correct-routine">No, keep my focus time in the morning</button><button class="dismiss-button" id="dismiss-suggestion">Dismiss</button></div>
+            </div>
+          </article>
+          <article class="activity-item suggestion-item" id="grocery-suggestion">
+            <span class="activity-mark mark-sun" aria-hidden="true">☼</span>
+            <div class="activity-copy"><span class="activity-kind">A SCHEDULE CHANGE</span><p id="grocery-suggestion-copy">I noticed your 4:00 appointment overlaps with grocery pickup. Would you like me to move pickup to 5:15 PM?</p><span class="ai-label" id="grocery-proposal-note">AI suggestion · nothing has moved</span>
+              <div class="suggestion-actions"><button class="approve-button" id="approve-grocery">Move pickup</button><button class="edit-button" id="edit-grocery">Edit</button><button class="dismiss-button" id="dismiss-grocery">Dismiss</button></div>
+            </div>
+          </article>
+          <article class="activity-item">
+            <span class="activity-mark mark-sun" aria-hidden="true">☼</span>
+            <div class="activity-copy"><span class="activity-kind">A LITTLE SPACE</span><p>You have 50 minutes between your design check-in and project review. A short walk could fit, if you’d like.</p><span class="ai-label">Based on your calendar · no change made</span></div>
+          </article>
+          <article class="activity-item activity-complete" id="approved-activity" hidden>
+            <span class="activity-mark mark-check" aria-hidden="true">✓</span><div class="activity-copy"><span class="activity-kind">YOU'RE IN CONTROL</span><p id="approved-message">Your change is ready for review.</p><span class="ai-label">Approved by you</span></div>
+          </article>
+        </div>
+
+        <form class="ask-dots" id="ask-form">
+          <label for="ask-input">Ask Dots anything</label>
+          <div class="ask-input-row"><input id="ask-input" name="question" placeholder="Can I fit in a walk?" autocomplete="off"><button type="submit" aria-label="Send question">↑</button></div>
+          <span class="ask-response" id="ask-response" role="status" aria-live="polite"></span>
+        </form>
+        <div class="plus-nudge"><span class="plus-spark" aria-hidden="true">✦</span><p><strong>A little more in your day.</strong><span>Meet Dots Plus: routines that learn, meeting prep, and connected devices.</span></p><button id="plus-link" aria-label="Explore Dots Plus">↗</button></div>
+      </aside>
+    </div>
+  </main>
+
+  <dialog class="app-dialog" id="event-dialog">
+    <form method="dialog" class="dialog-close-form"><button class="icon-button" aria-label="Close">×</button></form>
+    <p class="eyebrow">MAKE ROOM FOR IT</p><h2>Add to your day<span class="heading-period">.</span></h2>
+    <form id="new-event-form" class="event-form">
+      <label>What is it?<input name="title" required maxlength="60" placeholder="e.g. Call Mom"></label>
+      <div class="form-row"><label>Start time<input name="time" type="time" value="17:30" required></label><label>Duration<select name="duration"><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option></select></label></div>
+      <label>Kind<select name="kind"><option value="personal">Personal</option><option value="work">Work</option><option value="routine">Routine</option></select></label>
+      <button class="primary-button" type="submit">Add to my calendar <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="app-dialog event-detail-dialog" id="event-detail-dialog">
+    <form method="dialog" class="dialog-close-form"><button class="icon-button" aria-label="Close">×</button></form>
+    <p class="eyebrow" id="detail-eyebrow">YOUR EVENT</p>
+    <h2 id="detail-title">Event details<span class="heading-period">.</span></h2>
+    <p class="detail-time" id="detail-time"></p>
+    <p class="detail-description" id="detail-description"></p>
+    <div class="meeting-details" id="meeting-details" hidden>
+      <button class="meeting-link-button" id="meeting-link-button" type="button"><span aria-hidden="true">↗</span> Open video meeting <small>Demo link</small></button>
+      <section class="detail-section notes-section">
+        <div class="detail-section-heading"><h3>Your notes</h3><span>PRIVATE</span></div>
+        <textarea id="meeting-notes" rows="3" placeholder="Add your personal notes here..."></textarea>
+        <div class="notes-footer"><span>Stored only in this browser</span><button class="save-notes-button" id="save-notes-button" type="button">Save notes</button></div>
+      </section>
+      <section class="detail-section ai-summary-section">
+        <div class="detail-section-heading"><h3>AI summary</h3><span>GENERATED BY DOTS</span></div>
+        <p>Team sync on project status, open design questions, and next-step owners. Check with the team before treating any item as final.</p>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="app-dialog suggestion-edit-dialog" id="suggestion-edit-dialog">
+    <form method="dialog" class="dialog-close-form"><button class="icon-button" aria-label="Close">×</button></form>
+    <p class="eyebrow">YOUR CALL</p>
+    <h2 id="suggestion-edit-title">Edit suggested time<span class="heading-period">.</span></h2>
+    <p class="dialog-intro" id="suggestion-edit-copy">Choose a time that works better for you.</p>
+    <form id="suggestion-edit-form" class="event-form">
+      <label id="suggestion-time-label">New time<input type="time" id="suggestion-time" required></label>
+      <input type="hidden" id="suggestion-edit-kind">
+      <button class="primary-button" type="submit">Save my edit <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="app-dialog plan-dialog" id="plan-dialog">
+    <form method="dialog" class="dialog-close-form"><button class="icon-button" aria-label="Close">×</button></form>
+    <p class="eyebrow">MORE ROOM TO BE YOU</p><h2>Meet Dots Plus<span class="heading-period">.</span></h2>
+    <p class="dialog-intro">Your routines, meetings, and everyday services working together, with you in charge.</p>
+    <div class="plan-price"><strong>$9<span>/ month</span></strong><span>Cancel whenever. Start with 14 days on us.</span></div>
+    <ul class="plan-features"><li><span>✓</span> Routine learning that adapts to your week</li><li><span>✓</span> Meeting prep, summaries, and next steps</li><li><span>✓</span> Wearable and smart-home connections</li><li><span>✓</span> Approval before any meaningful action</li></ul>
+    <button class="primary-button" id="start-trial-button">Start your free trial <span aria-hidden="true">→</span></button>
+    <p class="plan-note">Partner booking fees are always shown before you confirm.</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="page-footer"><span>dots<span class="brand-period">.</span> Your day, all in one calendar.</span><span>Designed around your permission, always.</span></footer>
+</body>
+</html>

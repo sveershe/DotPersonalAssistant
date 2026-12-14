@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Current Clients{% endblock %}
+
+{% block content %}
+<!-- Current Clients -->
+<section class="page-hero">
+  <p class="eyebrow">CLIENT MANAGEMENT</p>
+  <h1>Current Clients</h1>
+</section>
+
+<section class="table-section">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Student ID</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Gender</th>
+          <th>Height</th>
+          <th>Weight</th>
+          <th>Medical History</th>
+          <th>AI Trainer</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for client in clients %}
+          <tr>
+            <td>{{ client['student_id'] }}</td>
+            <td>{{ client['first_name'] }}</td>
+            <td>{{ client['last_name'] }}</td>
+            <td>{{ client['gender'] or "—" }}</td>
+            <td>{{ client['height_in'] or "—" }}</td>
+            <td>{{ client['weight_lb'] or "—" }}</td>
+            <td>{{ client['med_hist'] or "—" }}</td>
+            <td>{{ client['ai_trainer_id'] or "—" }}</td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="8">No client records found.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

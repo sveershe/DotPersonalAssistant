@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Athletic Insight Dashboard{% endblock %}
+
+{% block content %}
+<section class="dashboard-hero">
+  <p class="eyebrow">FITNESS MANAGEMENT PLATFORM</p>
+
+  <blockquote class="dashboard-quote">
+    “Build safer, smarter workouts for every client.”
+  </blockquote>
+
+  <p class="intro">
+    Athletic Insight helps trainers use client measurements, medical
+    considerations, and fitness goals to create personalized workout plans.
+  </p>
+
+  <nav class="hero-actions" aria-label="Dashboard navigation">
+    <a class="btn btn-primary" href="{{ url_for('clients_page') }}">
+      View Current Clients
+    </a>
+
+    <a class="btn btn-primary" href="{{ url_for('add_client') }}">
+      Add New Client
+    </a>
+
+    <a class="btn btn-primary" href="{{ url_for('workouts_page') }}">
+      Workout Generator
+    </a>
+  </nav>
+</section>
+
+<section class="dashboard-stats">
+  <h2>Current Stats</h2>
+
+  <div class="stats-grid">
+    <a class="stat-card" href="{{ url_for('clients_page') }}">
+      <span class="stat-label">Client Records</span>
+      <strong>{{ client_count or 0 }}</strong>
+    </a>
+
+    <div class="stat-card">
+      <span class="stat-label">AI Trainers</span>
+      <strong>{{ trainer_count or 0 }}</strong>
+    </div>
+
+    <a class="stat-card" href="{{ url_for('workouts_page') }}">
+      <span class="stat-label">Generated Workouts</span>
+      <strong>{{ workout_count or 0 }}</strong>
+    </a>
+  </div>
+</section>
+
+<section class="mission-section dashboard-section">
+  <p class="eyebrow">OUR MISSION</p>
+
+  <h2>Personal training informed by client data</h2>
+
+  <p>
+    Every client begins at a different level. Athletic Insight gives trainers
+    a central place to review measurements, medical considerations, and
+    long-term fitness goals.
+  </p>
+</section>
+
+<section class="feature-section dashboard-section">
+  <p class="eyebrow">TRAINER WORKFLOW</p>
+
+  <h2>From client record to workout plan</h2>
+
+  <div class="feature-grid">
+    <article class="feature-card">
+      <span>01</span>
+      <h3>Select a Client</h3>
+      <p>Review an existing record or add a new client profile.</p>
+    </article>
+
+    <article class="feature-card">
+      <span>02</span>
+      <h3>Choose a Goal</h3>
+      <p>Select weight loss, muscle gain, endurance, or mobility.</p>
+    </article>
+
+    <article class="feature-card">
+      <span>03</span>
+      <h3>Review the Data</h3>
+      <p>Consider measurements and reported medical limitations.</p>
+    </article>
+
+    <article class="feature-card">
+      <span>04</span>
+      <h3>Generate a Plan</h3>
+      <p>Create a structured workout and save it for later.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}
